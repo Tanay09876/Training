@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <button  id="grr" >Hello</button>
+
+
+        <br>
+        <br>
+
+      <button id="btn2">Change </button>
+      <div id="box"></div>
+
+    <script>
+        function sayhi(){
+            alert("Hello World!");
+
+        }
+  let btn1 = document.getElementById("grr");
+  btn1.addEventListener("click", sayhi);
+    setTimeout(() => {
+        btn1.removeEventListener("click", sayhi);
+     
+    }, 3000); 
+
+
+
+   let btn2 = document.getElementById("btn2");
+   btn2.addEventListener("click", function(){
+    let box = document.createElement("div");
+//  let box = document.getElementById("box");
+   
+    box.style.cssText = "width: 200px; height: 200px; background-color: red;  ";
+     document.body.appendChild(box);
+   });
+    
+    
+    </script>
+</body>
+</html>

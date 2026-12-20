@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JavaScript DOM Example</title>
+</head>
+<body>
+
+  <!-- Paragraph with ID -->
+  <p id="para">Lorem ipsum dolor sit amet,</p>
+
+  <!-- Radio Form -->
+  <form class="xyz"> 
+    <label for="male">Male</label>
+    <input type="radio" name="gender" value="male" required>
+
+    <label for="female">Female</label>
+    <input type="radio" name="gender" value="female" required>
+  </form>
+
+  <!-- Some paragraphs -->
+  <p class="text">This is you</p>
+  <p class="example">I am a paragraph.</p>
+  <p class="example">I am a paragraph.</p>
+
+  <!-- Div with nested paragraph -->
+  <div id="outer">
+    <p id="inner">I am a paragraph inside a div with id 'outer'.</p>
+  </div>
+
+  <!-- Container with multiple paragraphs -->
+  <div id="container">
+    <p id="p1">I am a paragraph inside a div with id 'p1'.</p>
+    <p id="p2">I am a paragraph inside a div with id 'p2'.</p>
+    <p id="p3">I am a paragraph inside a div with id 'p3'.</p>
+  </div>
+
+  <!-- Section with heading and span -->
+  <div class="l1">
+    <h2>Heading</h2>
+    <p id="res">This is paragraph</p>
+    <span>End of era</span>
+  </div>
+
+  <!-- List Example -->
+  <ul id="fruits">
+    <li>Apple</li>
+  </ul>
+
+
+
+<!--Attribute Method-->
+
+<a href="www.google.com" id="link"> Go to Google</a>
+<br><br>
+
+<img src="C:\Users\hp\Desktop\MCA\Impact-traninig\Impact-Traning\Crypto\img\logo.png" id="img"  alt="This is image">
+<br><br>
+<img src="C:\Users\hp\Desktop\MCA\Impact-traninig\Impact-Traning\Crypto\img\logo.png" id="img1"  alt="This is image">
+<br><br>
+ <!--Has attribute method-->
+ <input type="text"  id="user" placeholder="Enter name">
+
+ <br><br>
+ <!--Has attribute method-->
+ <input type="text"  id="user" placeholder="Enter name">
+
+<br>
+<br>
+
+   <!--Style Manipulation-->
+   <div id="style">
+
+   </div>
+
+   <br>
+   <br>
+     <div id="style1">
+
+      <p id="text"    style="color:blue;">Hello world</p>
+   </div>
+
+<!--Class Name Method-->
+
+     <div id="oldclass">
+
+      <p id="text"    style="color:blue;">Hello world</p>
+   </div>
+   <!--Get Computed style method-->
+
+   <div id="btn"  class="primary">
+      Click Me!
+    </div>
+
+
+
+    <!--Event-->
+    <div id="parent">
+      <button id="child">Click Me!</button>
+    </div>
+<br>
+<br>
+<!--OnClick event-->
+    <button onclick="greet()">Greet</button>
+
+<br>
+<br>
+    <button  id="grr" >Hello</button>
+  <!-- JavaScript -->
+  <script>
+    // Access and print paragraph text
+    const paragraph = document.getElementById("para");
+    console.log(paragraph.innerText);
+
+    // Access radio buttons by name
+    const result = document.getElementsByName("gender");
+    console.log(result.length);
+    console.log(result[0]);
+    console.log(result[1]);
+
+    // Class-based selections
+    const text = document.getElementsByClassName("text");
+    console.log(text[0].innerText);
+
+    const form = document.getElementsByClassName("xyz");
+    console.log(form[0].innerText);
+
+    const example = document.querySelector(".example");
+    console.log(example.textContent);
+
+    const exam = document.querySelectorAll(".example");
+    console.log(exam.length);
+    console.log(exam[0].textContent);
+    console.log(exam[1].textContent);
+
+    // Parent element example
+    let par1 = document.getElementById("inner");
+    let re3 = par1.parentElement;
+    console.log(re3.id);
+
+    // First and last child of a container
+    let par2 = document.getElementById("container");
+    console.log(par2.firstElementChild.textContent);
+    console.log(par2.lastElementChild.textContent);
+
+    // Navigating siblings
+    let para1 = document.getElementById("res");
+    console.log(para1.nextElementSibling.tagName);
+    console.log(para1.nextElementSibling.textContent);
+    console.log(para1.previousElementSibling.tagName);
+    console.log(para1.previousElementSibling.textContent);
+
+    // Insert new list item before Apple
+    let newlist = document.createElement("li");
+    newlist.textContent = "Orange";
+
+    let newFruit = document.getElementById("fruits");
+    let xyz = newFruit.firstElementChild;
+    newFruit.insertBefore(newlist, xyz);
+
+
+    //Attribute method
+   let link = document.getElementById("link");
+   console.log(link.getAttribute("href"));
+
+    let img = document.getElementById("img");
+   console.log(img.getAttribute("alt"));
+
+ //Has attribute method
+  
+   let anchor = document.getElementById("link");
+   let result1 = anchor.setAttribute("href","www.facebook.com");
+  let value = anchor.getAttribute("href");
+  console.log(value);
+   
+
+   //Has attribute method
+  
+ let user1 = document.getElementById("user");
+ let username1 = user1.removeAttribute("class");
+ console.log(username1);
+
+  let user2 = document.getElementById("user");
+ user2.removeAttribute("placeholder");
+  let username2 = user2.hasAttribute("placeholder");
+ console.log(username2);
+
+ //Style manipulation
+
+ let css = document.getElementById("style");
+ css.style.backgroundColor = "yellow";
+ css.style.width = "50%";
+ css.style.height = "200px";
+ css.style.border = "2px solid black";
+ css.style.padding = "20px";
+ css.style.margin = "20px";
+ css.style.display = "flex";
+
+//Css text method
+ let style = document.getElementById("style1");
+ style.style.cssText = "background-color: blue; width: 50%; height: 200px; border: 2px solid black; padding: 20px " ;
+  
+
+ //Get Computed style method
+
+ let text1 = document.getElementById("text");
+ let computedStyle = window.getComputedStyle(text1);
+ console.log(computedStyle.color);
+
+
+ let text2 = document.getElementById("style1");
+  text2.style.cssText = "background-color: blue; width: 50%; height: 200px; border: 2px  black; padding: 20px " ;
+   let computedStyle1 = window.getComputedStyle(text2);
+    console.log(computedStyle1.border);
+
+//Class Name Method
+    let text3 = document.getElementById("oldclass");
+    text3.className= "newclass";
+    console.log(text3.className);
+
+
+    //Class list property
+    let btn = document.getElementById("btn");
+       console.log(btn.classList.add("rounded"));
+   console.log (btn.classList.remove("primary"));
+
+   console.log(btn.className);
+   
+    // btn.classList.toggle("active");
+
+   console.log(btn.classList.contains("active")) ;
+
+
+   //Event
+    let parent = document.getElementById("parent");
+    parent.addEventListener("click", function(){
+        console.log("parent clicked");
+    },true);
+    
+    let child = document.getElementById("child");
+    child.addEventListener("click", function(){
+        console.log("Child clicked");
+    });
+
+  </script>
+<script>
+  function greet() {
+    alert("Hello World!");
+  }
+
+
+
+  // let greet1 = document.getElementById("grr");
+  // greet1.onclick= function(){
+  //   alert("Hello World!");
+  // };
+
+  let btn1 = document.getElementById("grr");
+  btn1.addEventListener("click", function(){
+    alert("Hello World!");
+  });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+

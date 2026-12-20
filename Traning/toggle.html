@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+   .dark-mode {
+    background-color: black;
+    color: white;
+   }
+    </style>
+</head>
+<body>
+
+<button type="submit" id="btn-toggle">Toggle dark mode</button>
+
+<div id="dark-mode-container">
+  <h1>Dark Mode</h1>
+  <p>This is a dark mode example.</p>
+</div>
+
+<script>
+    let btnToggle = document.getElementById('btn-toggle');
+    let darkModeContainer = document.getElementById('dark-mode-container');
+    btnToggle.addEventListener('click', function() {
+        darkModeContainer.classList.toggle('dark-mode');
+    })
+
+
+</script>
+</body>
+</html>

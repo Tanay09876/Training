@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Environment variables (contains credentials)
+.env
+.env.*
+!.env.example
+
+# Large archives exceeding GitHub's 100 MB file limit
+Impact Training1-10.rar
+Impact Training11-20.rar
+Impact Trainin21-30.rar
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db

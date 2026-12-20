@@ -1,0 +1,709 @@
+// MongoDB CRUD & Aggregation Assignment – 100 Questions
+
+/** SECTION 1: Basic CRUD Operations (Q1–Q20) */
+
+// Q1. Insert a single user
+db.users.insertOne({ name: "Alice", age: 25, email: "alice@example.com" });
+
+// Q2. Insert multiple products
+db.products.insertMany([
+  { name: "TV", price: 500, category: "electronics" },
+  { name: "Shirt", price: 40, category: "fashion" },
+]);
+
+// Q3. Insert user with nested address
+db.users.insertOne({
+  name: "Bob",
+  age: 30,
+  email: "bob@example.com",
+  address: { city: "Delhi", state: "Delhi" },
+});
+
+// Q4. Insert product with tags
+db.products.insertOne({
+  name: "Microwave",
+  price: 120,
+  category: "home",
+  tags: ["electronics", "home"]
+});
+
+// Q5. Insert with date
+db.logs.insertOne({
+  message: "Login Success",
+  createdAt: new Date()
+});
+
+// Q6. Student record with custom _id
+db.students.insertOne({
+  _id: "stu001",
+  name: "Rahul",
+  class: 10
+});
+
+// Q7. Update one user's email
+db.users.updateOne(
+  { name: "Alice" },
+  { $set: { email: "alice.new@example.com" } }
+);
+
+// Q8. Add field status: 'minor' for users under 18
+db.users.updateMany(
+  { age: { $lt: 18 } },
+  { $set: { status: "minor" } }
+);
+
+// Q9. Increase all prices by 20
+db.products.updateMany({}, { $inc: { price: 20 } });
+
+// Q10. Set lastUpdated to current date
+db.users.updateMany({}, { $currentDate: { lastUpdated: true } });
+
+// Q11. Remove field tempData
+db.users.updateMany({}, { $unset: { tempData: "" } });
+
+// Q12. Update name and return updated doc
+db.users.findOneAndUpdate(
+  { email: "bob@example.com" },
+  { $set: { name: "Bobby" } },
+  { returnDocument: "after" }
+);
+
+// Q13. Add inStock: true to products
+db.products.updateMany({}, { $set: { inStock: true } });
+
+// Q14. Replace a user document
+db.users.replaceOne(
+  { name: "Alice" },
+  { name: "Alicia", age: 26, email: "alicia@example.com" }
+);
+
+// Q15. Add new hobby
+db.users.updateOne(
+  { name: "Bobby" },
+  { $push: { hobbies: "painting" } }
+);
+
+// Q16. Remove 'soccer' from hobbies
+db.users.updateMany({}, { $pull: { hobbies: "soccer" } });
+
+// Q17. Delete orders with orderTotal < 100
+db.orders.deleteMany({ orderTotal: { $lt: 100 } });
+
+// Q18. Delete user by email
+db.users.deleteOne({ email: "alicia@example.com" });
+
+// Q19. Delete users older than 60
+db.users.deleteMany({ age: { $gt: 60 } });
+
+// Q20. Delete all 'fashion' products
+db.products.deleteMany({ category: "fashion" });
+
+
+
+
+
+
+
+
+// Section 2: Aggregation Basics (Q21–Q40)
+
+// Q21: Count total number of users
+db.users.aggregate([
+  { $count: "totalUsers" }
+]);
+
+// Q22: Average price of products
+db.products.aggregate([
+  { $group: { _id: null, avgPrice: { $avg: "$price" } } }
+]);
+
+// Q23: Maximum age in users
+db.users.aggregate([
+  { $group: { _id: null, maxAge: { $max: "$age" } } }
+]);
+
+// Q24: Sum quantity sold for each product
+db.sales.aggregate([
+  { $group: { _id: "$productId", totalQuantity: { $sum: "$quantity" } } }
+]);
+
+// Q25: Count number of orders per userId
+db.orders.aggregate([
+  { $group: { _id: "$userId", orderCount: { $sum: 1 } } }
+]);
+
+// Q26: Sort users by age descending
+db.users.aggregate([
+  { $sort: { age: -1 } }
+]);
+
+// Q27: Sort products by price ascending
+db.products.aggregate([
+  { $sort: { price: 1 } }
+]);
+
+// Q28: Skip 5 products, return next 3
+db.products.aggregate([
+  { $skip: 5 },
+  { $limit: 3 }
+]);
+
+// Q29: Average price in 'electronics' category
+db.products.aggregate([
+  { $match: { category: "electronics" } },
+  { $group: { _id: null, avgPrice: { $avg: "$price" } } }
+]);
+
+// Q30: Users age > 30, sorted by name
+db.users.aggregate([
+  { $match: { age: { $gt: 30 } } },
+  { $sort: { name: 1 } }
+]);
+
+// Q31: Orders with orderTotal > 500
+db.orders.aggregate([
+  { $match: { orderTotal: { $gt: 500 } } }
+]);
+
+// Q32: Users whose name starts with 'A'
+db.users.aggregate([
+  { $match: { name: { $regex: /^A/, $options: 'i' } } }
+]);
+
+// Q33: Project only name and age fields
+db.users.aggregate([
+  { $project: { name: 1, age: 1 } }
+]);
+
+// Q34: Exclude _id while projecting name and age
+db.users.aggregate([
+  { $project: { _id: 0, name: 1, age: 1 } }
+]);
+
+// Q35: Create fullName using $concat
+db.users.aggregate([
+  { $project: {
+    fullName: { $concat: ["$firstName", " ", "$lastName"] }
+  }}
+]);
+
+// Q36: Total amount spent by each user
+db.orders.aggregate([
+  { $group: { _id: "$userId", totalSpent: { $sum: "$orderTotal" } } }
+]);
+
+// Q37: Average rating for each product
+db.reviews.aggregate([
+  { $group: { _id: "$productId", avgRating: { $avg: "$rating" } } }
+]);
+
+// Q38: First 3 orders by orderDate
+db.orders.aggregate([
+  { $sort: { orderDate: 1 } },
+  { $limit: 3 }
+]);
+
+// Q39: Total number of products in each category
+db.products.aggregate([
+  { $group: { _id: "$category", totalProducts: { $sum: 1 } } }
+]);
+
+// Q40: Top 2 most expensive products
+db.products.aggregate([
+  { $sort: { price: -1 } },
+  { $limit: 2 }
+]);
+
+
+
+
+ Section 3: Advanced Aggregation (Q41–Q70)
+
+
+
+// Q41: $lookup orders for each user
+db.users.aggregate([
+  {
+    $lookup: {
+      from: "orders",
+      localField: "_id",
+      foreignField: "userId",
+      as: "orders"
+    }
+  }
+]);
+
+// Q42: Create an array of order amounts for each user
+db.users.aggregate([
+  {
+    $lookup: {
+      from: "orders",
+      localField: "_id",
+      foreignField: "userId",
+      as: "orders"
+    }
+  },
+  {
+    $project: {
+      name: 1,
+      orderAmounts: "$orders.orderTotal"
+    }
+  }
+]);
+
+// Q43: Total order amount for each user
+db.users.aggregate([
+  {
+    $lookup: {
+      from: "orders",
+      localField: "_id",
+      foreignField: "userId",
+      as: "orders"
+    }
+  },
+  {
+    $project: {
+      name: 1,
+      totalOrderAmount: { $sum: "$orders.orderTotal" }
+    }
+  }
+]);
+
+// Q44: Merge two collections based on userId
+db.orders.aggregate([
+  {
+    $lookup: {
+      from: "users",
+      localField: "userId",
+      foreignField: "_id",
+      as: "userDetails"
+    }
+  }
+]);
+
+// Q45: Users with more than 2 orders
+db.users.aggregate([
+  {
+    $lookup: {
+      from: "orders",
+      localField: "_id",
+      foreignField: "userId",
+      as: "orders"
+    }
+  },
+  {
+    $match: {
+      $expr: { $gt: [{ $size: "$orders" }, 2] }
+    }
+  }
+]);
+
+// Q46: Unwind tags in products collection
+db.products.aggregate([
+  { $unwind: "$tags" }
+]);
+
+// Q47: Average rating per product category
+db.products.aggregate([
+  { $unwind: "$ratings" },
+  {
+    $group: {
+      _id: "$category",
+      avgRating: { $avg: "$ratings" }
+    }
+  }
+]);
+
+// Q48: Bucket products into price ranges
+db.products.aggregate([
+  {
+    $bucket: {
+      groupBy: "$price",
+      boundaries: [0, 100, 500, 1000, 5000],
+      default: "Other",
+      output: {
+        count: { $sum: 1 },
+        products: { $push: "$name" }
+      }
+    }
+  }
+]);
+
+// Q49: Bucket users into age groups
+db.users.aggregate([
+  {
+    $bucket: {
+      groupBy: "$age",
+      boundaries: [0, 13, 20, 60, 120],
+      default: "Unknown",
+      output: {
+        count: { $sum: 1 },
+        users: { $push: "$name" }
+      }
+    }
+  }
+]);
+
+// Q50: Total sales per month
+db.orders.aggregate([
+  {
+    $group: {
+      _id: {
+        month: { $dateToString: { format: "%Y-%m", date: "$orderDate" } }
+      },
+      totalSales: { $sum: "$orderTotal" }
+    }
+  },
+  {
+    $sort: { "_id.month": 1 }
+  }
+]);
+
+
+
+
+
+
+
+
+
+
+// Section 4: Advanced Aggregation Techniques (Q51–Q80)
+
+// Q51: Average order amount per user
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$userId",
+      avgOrderAmount: { $avg: "$orderTotal" }
+    }
+  }
+]);
+
+// Q52: Count number of tags using $unwind and $group
+db.products.aggregate([
+  { $unwind: "$tags" },
+  { $group: { _id: "$tags", count: { $sum: 1 } } }
+]);
+
+// Q53: Join products with orders on productId
+db.orders.aggregate([
+  {
+    $lookup: {
+      from: "products",
+      localField: "productId",
+      foreignField: "_id",
+      as: "productDetails"
+    }
+  }
+]);
+
+// Q54: Add 'discountedPrice' field using $addFields
+db.products.aggregate([
+  {
+    $addFields: {
+      discountedPrice: { $multiply: ["$price", 0.9] }
+    }
+  }
+]);
+
+// Q55: Use $reduce to sum array of order amounts
+const orderDoc = {
+  orderAmounts: [100, 200, 150]
+};
+db.orders.aggregate([
+  {
+    $project: {
+      total: {
+        $reduce: {
+          input: "$orderAmounts",
+          initialValue: 0,
+          in: { $add: ["$$value", "$$this"] }
+        }
+      }
+    }
+  }
+]);
+
+// Q56: Top 3 expensive products using $slice
+db.products.aggregate([
+  { $sort: { price: -1 } },
+  { $project: { topProducts: { $slice: ["$price", 3] } } }
+]);
+
+// Q57: isActive based on age using $cond
+db.users.aggregate([
+  {
+    $project: {
+      name: 1,
+      isActive: { $cond: [{ $gte: ["$age", 18] }, true, false] }
+    }
+  }
+]);
+
+// Q58: Merge two fields using $mergeObjects
+db.users.aggregate([
+  {
+    $project: {
+      fullProfile: { $mergeObjects: ["$contact", "$address"] }
+    }
+  }
+]);
+
+// Q59: Total quantity sold per product in last 30 days
+const thirtyDaysAgo = new Date(Date.now() - 30*24*60*60*1000);
+db.sales.aggregate([
+  { $match: { saleDate: { $gte: thirtyDaysAgo } } },
+  { $group: { _id: "$productId", totalSold: { $sum: "$quantity" } } }
+]);
+
+// Q60: Copy top 5 spenders to new collection using $merge
+db.orders.aggregate([
+  { $group: { _id: "$userId", total: { $sum: "$orderTotal" } } },
+  { $sort: { total: -1 } },
+  { $limit: 5 },
+  { $merge: "topSpenders" }
+]);
+
+// Q61: Extract year from orderDate
+db.orders.aggregate([
+  {
+    $project: {
+      year: { $year: "$orderDate" }
+    }
+  }
+]);
+
+// Q62: Average order amount per month
+db.orders.aggregate([
+  {
+    $group: {
+      _id: { $dateToString: { format: "%Y-%m", date: "$orderDate" } },
+      avgOrder: { $avg: "$orderTotal" }
+    }
+  }
+]);
+
+// Q63: Use $map to transform order amounts
+db.orders.aggregate([
+  {
+    $project: {
+      orderAmountStatus: {
+        $map: {
+          input: "$orderAmounts",
+          as: "amt",
+          in: { amount: "$$amt", status: { $cond: [{ $gt: ["$$amt", 200] }, "High", "Low"] } }
+        }
+      }
+    }
+  }
+]);
+
+// Q64: Filter orders with amount > 200
+db.orders.aggregate([
+  {
+    $project: {
+      bigOrders: {
+        $filter: {
+          input: "$orderAmounts",
+          as: "amt",
+          cond: { $gt: ["$$amt", 200] }
+        }
+      }
+    }
+  }
+]);
+
+// Q65: Position of 'electronics' in tags
+db.products.aggregate([
+  {
+    $project: {
+      index: { $indexOfArray: ["$tags", "electronics"] }
+    }
+  }
+]);
+
+// Q66: $graphLookup to find orders related to user
+db.users.aggregate([
+  {
+    $graphLookup: {
+      from: "orders",
+      startWith: "$_id",
+      connectFromField: "_id",
+      connectToField: "userId",
+      as: "userOrders"
+    }
+  }
+]);
+
+// Q67: Count users who placed at least one order
+db.users.aggregate([
+  {
+    $lookup: {
+      from: "orders",
+      localField: "_id",
+      foreignField: "userId",
+      as: "orders"
+    }
+  },
+  {
+    $match: { "orders.0": { $exists: true } }
+  },
+  {
+    $count: "activeUsers" }
+]);
+
+// Q68: Export to new collection using $out
+db.orders.aggregate([
+  { $match: { orderTotal: { $gt: 100 } } },
+  { $out: "HighValueOrders" }
+]);
+
+// Q69: Format date to 'DD-MM-YYYY'
+db.orders.aggregate([
+  {
+    $project: {
+      formattedDate: {
+        $dateToString: { format: "%d-%m-%Y", date: "$orderDate" }
+      }
+    }
+  }
+]);
+
+// Q70: Add 'orderStatus' to all orders
+db.orders.aggregate([
+  {
+    $set: { orderStatus: "Pending" }
+  }
+]);
+
+// Q71: Users who never placed an order
+db.users.aggregate([
+  {
+    $lookup: {
+      from: "orders",
+      localField: "_id",
+      foreignField: "userId",
+      as: "orders"
+    }
+  },
+  {
+    $match: { orders: { $eq: [] } }
+  }
+]);
+
+// Q72: Max order amount per user
+db.orders.aggregate([
+  {
+    $group: { _id: "$userId", maxAmount: { $max: "$orderTotal" } }
+  }
+]);
+
+// Q73: Monthly sales using month & year
+db.orders.aggregate([
+  {
+    $group: {
+      _id: {
+        year: { $year: "$orderDate" },
+        month: { $month: "$orderDate" }
+      },
+      totalSales: { $sum: "$orderTotal" }
+    }
+  }
+]);
+
+// Q74: Most frequently purchased product
+db.orders.aggregate([
+  {
+    $group: { _id: "$productId", count: { $sum: 1 } }
+  },
+  {
+    $sort: { count: -1 }
+  },
+  {
+    $limit: 1 }
+]);
+
+// Q75: Second highest order amount per user
+db.orders.aggregate([
+  {
+    $group: { _id: "$userId", sortedAmounts: { $push: "$orderTotal" } }
+  },
+  {
+    $project: {
+      secondHighest: { $arrayElemAt: [ { $slice: [ { $reverseArray: { $sortArray: "$sortedAmounts" } }, 1, 1 ] }, 0 ] }
+    }
+  }
+]);
+
+// Q76: Unique product categories in orders
+db.orders.aggregate([
+  {
+    $group: { _id: null, categories: { $addToSet: "$category" } }
+  }
+]);
+
+// Q77: Classify order amount
+db.orders.aggregate([
+  {
+    $project: {
+      amount: 1,
+      category: {
+        $cond: [
+          { $gt: ["$orderTotal", 500] }, "High",
+          { $gt: ["$orderTotal", 200] }, "Medium",
+          "Low"
+        ]
+      }
+    }
+  }
+]);
+
+// Q78: Users with >5 orders in a month
+db.orders.aggregate([
+  {
+    $group: {
+      _id: {
+        userId: "$userId",
+        month: { $month: "$orderDate" },
+        year: { $year: "$orderDate" }
+      },
+      count: { $sum: 1 }
+    }
+  },
+  {
+    $match: { count: { $gt: 5 } }
+  }
+]);
+
+// Q79: Average age of users with at least 3 orders
+db.users.aggregate([
+  {
+    $lookup: {
+      from: "orders",
+      localField: "_id",
+      foreignField: "userId",
+      as: "orders"
+    }
+  },
+  {
+    $match: { $expr: { $gte: [ { $size: "$orders" }, 3 ] } }
+  },
+  {
+    $group: { _id: null, avgAge: { $avg: "$age" } }
+  }
+]);
+
+// Q80: Combine user and order data flattened
+db.users.aggregate([
+  {
+    $lookup: {
+      from: "orders",
+      localField: "_id",
+      foreignField: "userId",
+      as: "orders"
+    }
+  },
+  { $unwind: "$orders" }
+]);
+

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="nameInput"  name="name" placeholder="Enter a name">
+    <button onclick="saveName()">Save Name</button>
+    <button onclick="getName()">GetName</button>
+    <button onclick="clearName()">Clear Name</button>
+    <p id="output"></p>
+    <script>
+        function saveName() {
+            let name = document.getElementById('nameInput').value;
+            localStorage.setItem('name', name);
+            document.getElementById('output').innerHTML = `Name saved: ${name}`;
+        }
+     
+        function getName() {
+            let name = localStorage.getItem('name');
+            document.getElementById('output').innerHTML = `Name retrieved: ${name}`;
+        }
+
+        function clearName() {
+            localStorage.removeItem('name');
+            document.getElementById('output').innerHTML = 'Name cleared';
+        }
+
+    </script>
+</body>
+</html>

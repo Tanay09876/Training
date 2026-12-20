@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .margin{
+            margin-bottom: 30px;
+        }
+          .box {
+      padding: 10px;
+      margin: 5px;
+      background-color: lightblue;
+      border: 1px solid #333;
+    }
+    </style>
+</head>
+    <!-- 1. Using getElementById() 
+
+1. Write a program that selects an element by ID, changes its content, and appends another element dynamically beneath it.-->
+
+
+
+<!-- <div class="margin">
+    <h1 id="myElement">Hello, World!</h1>
+    <p>Hello, World!</p>
+
+<script>
+    const element = document.getElementById("myElement");
+element.textContent = "Hello, World!";
+const newElement = document.createElement("p");
+newElement.textContent = "New Element Added";
+element.parentNode.appendChild(newElement);
+</script>
+</div> -->
+
+
+
+
+<!--// 2. Using getElementsByName() 
+// 2. Create a function that selects multiple elements by their name attribute and removes all their background colors. 
+ 
+-->
+
+
+
+<!-- 
+<div class="margin">
+
+<h2>Multiple Elements with Background Color</h2>
+
+<div class="element" style="background-color: red;">Element 1</div>
+<div class="element" style="background-color: blue;">Element 2</div>
+<div class="element" style="background-color: green;">Element 3</div>
+
+<button id="removeBtn">Remove Background Colors</button>
+
+<script>
+  document.getElementById("removeBtn").addEventListener("click", function () {
+    const elements = document.getElementsByClassName("element");
+    for (let i = 0; i < elements.length; i++) {
+      elements[i].style.backgroundColor = ""; // Removes inline background
+    }
+  });
+</script>
+</div> -->
+
+
+
+
+<!--// 3. Using getElementsByTagName() 
+// 3. Write a program that selects all <a> tags and modifies their href attributes to redirect to a new URL. 
+ -->
+
+
+
+
+<!-- <div class="margin">
+    
+<h2>Links</h2>
+<a href="https://google.com">Google</a><br>
+<a href="https://yahoo.com">Yahoo</a><br>
+<a href="https://bing.com">Bing</a><br>
+
+<button onclick="updateLinks()">Update All Links</button>
+
+<script>
+function updateLinks() {
+  const anchors = document.getElementsByTagName('a');
+  for (let i = 0; i < anchors.length; i++) {
+    anchors[i].href = 'https://example.com';
+  }
+}
+</script>
+
+
+
+
+</div> -->
+
+<!--// 4. Using getElementsByClassName() 
+// 4. Create a function that changes the background color of every element with the class .highlight, based on the index of the element in the collection. 
+ -->
+<!-- 
+<div class="margin">
+
+<h2>Highlight Elements</h2>
+
+<div class="highlight">Element 1</div>
+<div class="highlight">Element 2</div>
+<div class="highlight">Element 3</div>
+
+<script>
+    const highlightElements = document.getElementsByClassName("highlight");
+    for (let i = 0; i < highlightElements.length; i++) {
+   
+      highlightElements[i].style.backgroundColor = `rgb(${i * 60}, ${255 - i * 40}, ${i * 30})`;
+
+    }
+    </script>
+</div> -->
+
+    <!--
+// 5. Using querySelector() 
+// 5. Write a program that uses querySelector() to select the first element matching the .active class and then adds a border around it. 
+ 
+-->
+
+<!-- 
+<div class="margin">
+
+<div class="container">
+    <div class="element active">Active Element</div>
+    <div class="element">Element 2</div>
+    <div class="element">Element 3</div>
+</div>
+
+<script>
+    const activeElement = document.querySelector('.active');
+    activeElement.style.border = '1px solid black';
+</script>
+</div> -->
+
+
+       <!--  
+// 6. Using querySelectorAll() 
+// 6. 	selects all <li> elements with the class completed, and changes their font size to 18px. 
+    -->
+
+<!-- 
+
+<div class="margin">
+
+
+    <ul>
+        <li class="completed">Completed Task 1</li>
+        <li class="completed">Completed Task 2</li>
+        <li>Incomplete Task 1</li>
+        <li>Incomplete Task 2</li>
+    </ul>
+    <script>
+        const completedTasks = document.querySelectorAll('.completed');
+        completedTasks.forEach(task => task.style.fontSize = '18px');
+    </script>
+</div> -->
+
+
+<!-- // 7. Traversing Parent Elements 
+// 7. Create a function that selects a button and traverses upward to find the parent div element, changing its background color to blue. 
+  -->
+
+<!-- 
+<div class="margin">
+
+<div>
+    <br>
+    <div>
+        <button id="traverseBtn">Traverse Parent</button>
+    </div>
+</div>
+
+
+
+
+<script>
+    const traverseBtn = document.getElementById('traverseBtn');
+    traverseBtn.addEventListener('click', function () {
+        const parentDiv = traverseBtn.closest('div');
+        parentDiv.style.backgroundColor = 'blue';
+    });
+    </script>
+    
+    </div> 
+    -->
+
+
+ <!--// 8. Traversing Child Elements 
+// 8. Write a program that selects the first child element of a parent and appends a new <p> element inside it with the text "New Child Added". 
+ -->
+
+<!-- <div class="margin">
+
+    <div id="parent">
+        <div>
+            <p>Child Element 1</p>
+        </div>
+    </div>
+    <script>
+        const parent = document.getElementById('parent');
+        const firstChild = parent.firstChild;
+        const newChild = document.createElement('p');
+        newChild.textContent = 'New Child Added';
+        parent.insertBefore(newChild, firstChild);
+    </script>
+    </div> -->
+
+<!--// 9. Traversing Sibling Elements 
+// 9. Create a function that selects an element, and traverses to its previous sibling and next sibling, logging both to the console. 
+ -->
+
+<!-- <div class="margin">
+
+<div id="element1">Element 1</div>
+<script>
+    const element1 = document.getElementById('element1');
+    const previousSibling = element1.previousSibling;
+    const nextSibling = element1.nextSibling;
+    console.log('Previous sibling:', previousSibling);
+    console.log('Next sibling:', nextSibling);
+</script>
+</div> -->
+
+ <!--
+// 10. Traversing All Siblings 
+// 10. Write a program that traverses all siblings of an element and appends a new element to each sibling’s parent node. 
+ 
+-->
+
+<!-- 
+<div class="margin">
+  <div id="parent">
+    <div>
+      <p>Sibling Element 1</p>
+    </div>
+    <div>
+      <p>Sibling Element 2</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const parent1 = document.getElementById('parent');
+  const originalSiblings = Array.from(parent1.children); 
+
+  for (let i = 0; i < originalSiblings.length; i++) {
+    const newSibling = document.createElement('p');
+    newSibling.textContent = `New Sibling Element ${i + 1}`;
+    parent1.insertBefore(newSibling, originalSiblings[i + 1]);
+  }
+</script> -->
+
+
+<!--  
+// 11. Using createElement() 
+// 11. Create a program that dynamically creates a <div> and inserts it before an existing element with the class .container. 
+ -->
+
+ <!-- <div class="margin">
+    <div class="container">
+        <p>Existing Element</p>
+    </div>
+    <script>
+        const container = document.querySelector('.container');
+        const newDiv = document.createElement('div');
+        newDiv.textContent = 'Dynamically Created Div';
+        container.insertBefore(newDiv, container.firstChild);
+    </script>
+</div>  -->
+
+
+<!--  
+// 12. Using appendChild() 
+// 12.	dynamically creates an unordered list and appends it to the body of the document, adding 5 list items inside it. 
+ 
+  -->
+
+  
+
+  <!-- <div class="margin">
+    <script>
+        const body = document.querySelector('body');
+        const ul = document.createElement('ul');
+        for (let i = 0; i < 5; i++) {
+            const li = document.createElement('li');
+            li.textContent = `List Item ${i + 1}`;
+            ul.appendChild(li);
+        }
+            body.appendChild(ul);
+    </script> -->
+
+<!-- // 13. Using innerHTML 
+// 13. Create a program that sets the innerHTML of a container element to include both div and span elements with specific content inside. 
+  -->
+
+  <!-- <div class="margin">
+    <div id="container">
+        <h1>Container</h1>
+    </div>
+    <script>
+        const container = document.getElementById('container');
+        container.innerHTML = '<div><span>Div Element 1</span></div><div><span>Div Element 2</span></div>';
+    </script>
+</div> -->
+  
+<!-- // 14. Using textContent 
+// 14. Write a program that sets the textContent of a p tag to display the current date in YYYY-MM-DD format. 
+ 
+   -->
+
+   <!-- <div class="margin">
+    <p id="dateDisplay"></p>
+    <script>
+        const dateDisplay = document.getElementById('dateDisplay');
+        const currentDate = new Date().toISOString().split('T')[0];
+        dateDisplay.textContent = currentDate;
+    </script>
+</div> -->
+
+<!-- // 15. Using after() 
+// 15. Write a program that adds a new <p> element after a heading (<h1>) with the text “Added After H1”. 
+ 
+   -->
+    <!-- <div class="margin">
+    <h1>Heading</h1>
+    <script>
+        const heading = document.querySelector('h1');
+        const newParagraph = document.createElement('p');
+        newParagraph.textContent = 'Added After H1';
+        heading.after(newParagraph);
+    </script>
+</div> -->
+
+<!-- // 16. Using prepend() 
+// 16. Write a function that prepends a new strong element with the text "Important" at the beginning of a container.
+  -->
+
+  <!-- <div class="margin">
+    <div id="container">
+        <h1>Container</h1>
+    </div>
+    <script>
+        const container = document.getElementById('container');
+        const newStrong = document.createElement('strong');
+        newStrong.textContent = 'Important';
+        container.prepend(newStrong);
+    </script>
+</div> -->
+
+
+ 
+  
+<!-- // 17. Using insertAdjacentHTML() 
+// 17. Write a program that uses insertAdjacentHTML() to insert a new section of content before the footer element. 
+  -->
+  
+
+  <!-- <div class="margin">
+    <footer>Footer</footer>
+    <script>
+        const footer = document.querySelector('footer');
+        footer.insertAdjacentHTML('beforebegin', '<section>New Section</section>');
+    </script>
+</div> -->
+
+<!-- // 18. Using replaceChild() 
+// 	18.	replaces an old image with a new one inside a container. 
+  -->
+  
+
+  <!-- <div class="margin">
+    <div id="container">
+        <img src="image.jpg" alt="Image">
+    </div>
+    <script>
+        const container = document.getElementById('container');
+        const newImage = document.createElement('img');
+        newImage.src = 'new-image.jpg';
+        newImage.alt = 'New Image';
+        container.replaceChild(newImage, container.firstChild);
+    </script>
+</div> -->
+
+
+<!-- // 19. Using cloneNode() 
+// 19. Write a function that clones an entire <article> element and appends it to another parent element. 
+  -->
+
+
+  <!-- <div class="margin">
+    <article>
+        <h1>Article</h1>
+        <p>Content</p>
+    </article>
+    <script>
+        const article = document.querySelector('article');
+        const clonedArticle = article.cloneNode(true);
+        const parentElement = document.getElementById('container');
+        parentElement.appendChild(clonedArticle);
+    </script>
+</div> -->
+
+
+<!--   
+// 20. Using removeChild() 
+// 20. Write a program that removes a specific child element from the DOM when a button is clicked. 
+  -->
+
+
+    <!-- <div class="margin">
+    <ul id="list">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+    </ul>
+    <button id="removeButton">Remove Item</button>
+    <script>
+        const list = document.getElementById('list');
+        const removeButton = document.getElementById('removeButton');
+        removeButton.addEventListener('click', () => {
+            const lastItem = list.lastElementChild;
+            list.removeChild(lastItem);
+        });
+        </script>
+        </div> -->
+  
+<!-- // 21. Using insertBefore() 
+// 21. Write a program that inserts a new list item before the last item in an existing list of items. 
+  -->
+
+
+        <!-- <div class="margin">
+    <ul id="list">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+    </ul>
+    <button id="insertButton">Insert Item</button>
+    <scrip>
+        const list = document.getElementById('list');
+        const insertButton = document.getElementById('insertButton');
+        insertButton.addEventListener('click', () => {
+            const newItem = document.createElement('li');
+            newItem.textContent = 'New Item';
+            list.insertBefore(newItem, list.lastElementChild);
+        });
+    </script>
+    </div> -->
+    
+<!--   
+// 22. Attribute Manipulation: getAttribute() 
+// 22. Write a program that reads the src attribute of all images in a gallery and logs them to the console. 
+  -->
+
+  <!-- <div class="margin">
+    <div id="gallery">
+        <img src="image1.jpg" alt="Image 1">
+        <img src="image2.jpg" alt="Image 2">
+        <img src="image3.jpg" alt="Image 3">
+    </div>
+    <script>
+        const images = document.querySelectorAll('#gallery img');
+        images.forEach(image => {
+            console.log(image.getAttribute('src'));
+        });
+    </script>
+</div> -->
+  
+
+<!-- // 23. Attribute Manipulation: setAttribute() 
+// 23. Write a program that updates the href attribute of a link to a new URL when clicked. 
+  -->
+
+  <!-- <div class="margin">
+    <a href="https://example.com" id="link">Link</a>
+    <script>
+        const link = document.getElementById('link');
+        link.addEventListener('click', () => {
+            link.setAttribute('href', 'https://www.example.com');
+        });
+    </script>
+</div> -->
+  
+<!-- // 24. Attribute Manipulation: hasAttribute() 
+// 24.	checks if an element with a specific class has the data-id attribute and alerts the result. 
+  -->
+
+  <!-- <div class="margin">
+    <button id="checkButton">Check Attribute</button>
+    <script>
+        const checkButton = document.getElementById('checkButton');
+        checkButton.addEventListener('click', () => {
+            const element = document.querySelector('.element');
+            const hasIdAttribute = element.hasAttribute('data-id');
+            alert(hasIdAttribute);
+        });
+    </script>
+</div> -->
+
+
+<!--  
+// 25. Attribute Manipulation: removeAttribute() 
+// 25. Write a program that removes a disabled attribute from all buttons in a form when a reset button is clicked. 
+ 
+   -->
+
+   <!-- <div class="margin">
+    <form id="form">
+        <button type="submit">Submit</button>
+        <button type="reset" id="resetButton">Reset</button>
+    </form>
+    <script>
+        const form = document.getElementById('form');
+        const resetButton = document.getElementById('resetButton');
+        resetButton.addEventListener('click', () => {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.removeAttribute('disabled');
+            });
+        });
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            alert('Form submitted');
+        });
+    </script>
+</div> -->
+
+<!-- // 26. Style Manipulation: style Property 
+// 26. Create a program that changes the background color of an element to a random color on each button click. 
+  -->
+
+
+  <!-- <div class="margin">
+    <button id="changeColorButton">Change Color</button>
+    <p id="element" class="element">This is a paragraph.</p>
+    <script>
+        const changeColorButton = document.getElementById('changeColorButton');
+        const element = document.getElementById('element');
+        changeColorButton.addEventListener('click', () => {
+            const randomColor = getRandomColor();
+            element.style.backgroundColor = randomColor;
+        });
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+                return color;
+        }
+                </script>
+</div> -->
+
+<!--   
+// 27. Style Manipulation: cssText 
+// 27. Write a function that changes multiple styles (like font-size, color, background) for a single element using cssText. 
+ 
+   -->
+
+    <!-- <div class="margin">
+    <button id="changeStyleButton">Change Style</button>
+    <p id="element" class="element">This is a paragraph.</p>
+    <script>
+        const changeStyleButton = document.getElementById('changeStyleButton');
+        const element = document.getElementById('element');
+        changeStyleButton.addEventListener('click', () => {
+            const styles = `
+                font-size: 24px;
+                color: blue;
+                background-color: yellow;
+            `;
+            element.style.cssText = styles;
+        });
+    </script>
+</div> -->
+
+
+<!--    
+// 28. Style Manipulation: getComputedStyle() 
+// 28. Write a program that logs the computed height and width of a given element to the console. 
+  -->
+
+
+  <!-- <div class="margin">
+    <button id="logDimensionsButton">Log Dimensions</button>
+    <p id="element" class="element">This is a paragraph.</p>
+    <script>
+        const logDimensionsButton = document.getElementById('logDimensionsButton');
+        const element = document.getElementById('element');
+        logDimensionsButton.addEventListener('click', () => {
+            const computedStyle = window.getComputedStyle(element);
+            console.log(`Height: ${computedStyle.height}`);
+            console.log(`Width: ${computedStyle.width}`);
+        });
+    </script>
+</div> -->
+
+
+<!--   
+// 29. Class Manipulation: className Property 
+// 29. Write a program that toggles a class .highlighted on all <p> tags when a button is clicked. 
+ 
+   -->
+
+
+   <!-- <div class="margin">
+    <button id="toggleHighlightButton">Toggle Highlight</button>
+    <p id="element" class="element">This is a paragraph.</p>
+    <script>
+        const toggleHighlightButton = document.getElementById('toggleHighlightButton');
+        const element = document.getElementById('element');
+        toggleHighlightButton.addEventListener('click', () => {
+            element.classList.toggle('highlighted');
+        });
+    </script>
+</div> -->
+
+<!-- 
+
+// 30. Class Manipulation: classList Property 
+ 
+// 30.	function	adds the class .active to an element and removes it after 2 seconds using classList. 
+ 
+  -->
+
+<!-- <div class="margin">
+    <button id="button">Click Me</button>
+    <div id="element" class="element">This is a div.</div>
+    <script>
+        const button = document.getElementById('button');
+        button.addEventListener('click', () => {
+            console.log('Button clicked');
+        });
+        const element = document.getElementById('element');
+        element.addEventListener('click', (event) => {
+            console.log('Element clicked');
+            console.log(event);
+        }, false);
+    </script>
+-->
+
+<!-- 
+// 31. Event Handling: Bubbling and Capturing 
+// 31. Create an example that demonstrates both event bubbling and capturing by logging events at each phase. 
+  -->
+
+  <!-- <div class="margin">
+    <button id="element">Click Me</button>
+    <script>
+        const element = document.getElementById('element');
+        element.addEventListener('click', (event) => {
+            console.log('Event Bubbling:', event.bubbles);
+            console.log('Event Capturing:', event.eventPhase);
+        }, true);
+        element.addEventListener('click', (event) => {
+            console.log('Event Captured:', event.bubbles);
+            console.log('Event Capturing:', event.eventPhase);
+        }, false);
+    </script>
+</div> -->
+
+
+<!--   
+// 32. Event Handling: DOM Level 0 
+// 32. Write a program that attaches an event handler to a button using the DOM Level 0 method (onclick), and logs a message when clicked. 
+  -->
+<!-- <div class="margin">
+    <button id="clickButton">Click Me</button>
+    <script>
+        const clickButton = document.getElementById('clickButton');
+        clickButton.onclick = () => {
+            console.log('Button clicked');
+        };
+    </script>
+    </div> -->
+    
+<!--   
+// 33. Event Handling: addEventListener() 
+// 33. Create a function that listens for the click event on a button and logs the event object. 
+  -->
+      <!-- <div class="margin">
+    <button id="clickButton">Click Me</button>
+    <script>
+      const clickButton = document.getElementById('clickButton');
+      clickButton.addEventListener('click', (event) => {
+        console.log('Event Object:', event);
+      });
+    </script>
+    </div> -->
+    
+
+ 
+<!--   
+// 34. Event Handling: removeEventListener() 
+// 34. Write a program that listens for a click event and then removes the event listener after it is triggered once. 
+  -->
+<!-- <div class="margin">
+  <button id="clickButton">Click Me</button>
+  <script>
+    const clickButton = document.getElementById('clickButton');
+
+    const eventListener = (event) => {
+      console.log('Button clicked');
+      clickButton.removeEventListener('click', eventListener); 
+    };
+
+    clickButton.addEventListener('click', eventListener);
+  </script>
+</div> -->
+
+<!--   
+// 35. Event Handling: Event Objects 
+// 35. Create a function that logs the mouse coordinates whenever a click event occurs on a page. 
+ 
+   -->
+
+  <!-- <h2>Click anywhere on the page to log mouse coordinates</h2>
+
+  <script>
+    function logMouseCoordinates(event) {
+      console.log(`Mouse clicked at X: ${event.clientX}, Y: ${event.clientY}`);
+    }
+
+    document.addEventListener('click', logMouseCoordinates);
+    </script> -->
+
+<!-- 
+
+// 36. Event Handling: Mouse Events 
+// 36.	program	changes the background color of a div when the mouse is moved over it (use mouseover and mouseout). 
+ 
+  -->
+<!-- <div id="hoverBox" style="width:200px;height:100px;background-color:lightgray;margin:10px;">
+  Hover over me
+</div>
+
+<script>
+  const hoverBox = document.getElementById('hoverBox');
+
+  hoverBox.addEventListener('mouseover', () => {
+    hoverBox.style.backgroundColor = 'lightblue';
+  });
+
+  hoverBox.addEventListener('mouseout', () => {
+    hoverBox.style.backgroundColor = 'lightgray';
+  });
+</script> -->
+
+
+<!-- // 37. Event Handling: Keyboard Events 
+// 37. Write a function that logs the key pressed whenever the user types inside an input field. 
+-->
+  
+<!-- <input type="text" id="keyInput" placeholder="Type something..." />
+
+<script>
+  const keyInput = document.getElementById('keyInput');
+
+  keyInput.addEventListener('keydown', (event) => {
+    console.log(`Key pressed: ${event.key}`);
+  });
+</script> -->
+
+<!-- // 38. Event Handling: Focus Events 
+// 38. Create a program that logs a message when an input field gains or loses focus (focus and blur). 
+  -->
+  
+  <!-- <input type="text" id="focusInput" placeholder="Click in or out..." />
+
+<script>
+  const focusInput = document.getElementById('focusInput');
+
+  focusInput.addEventListener('focus', () => {
+    console.log('Input gained focus');
+  });
+
+  focusInput.addEventListener('blur', () => {
+    console.log('Input lost focus');
+  });
+</script> -->
+
+<!-- // 39. Event Handling: Input Events 
+// 39. Write a program that dynamically displays the value of an input field as the user types it (use input event). 
+ -->
+
+ <!-- <input type="text" id="liveInput" placeholder="Type here..." />
+<p id="displayValue"></p>
+
+<script>
+  const liveInput = document.getElementById('liveInput');
+  const displayValue = document.getElementById('displayValue');
+
+  liveInput.addEventListener('input', () => {
+    displayValue.textContent = `Current value: ${liveInput.value}`;
+  });
+</script> -->
+
+
+
+
+
+
+
+
+
+
+<!-- // 40. Event Handling: Submit Event 
+// 40. Create a form submission handler that prevents the default action and logs the values of the input fields. 
+  -->
+
+  <!-- <form id="myForm">
+  <input type="text" name="username" placeholder="Username" required />
+  <input type="password" name="password" placeholder="Password" required />
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+  const form = document.getElementById('myForm');
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    console.log('Username:', formData.get('username'));
+    console.log('Password:', formData.get('password'));
+  });
+</script> -->
+
+  
+<!-- // 41. Event Handling: Touch Events 
+// 41. Write a program that detects a touch event on mobile devices and changes the color of the element being touched. 
+ 
+   -->
+
+<!-- 
+<div id="touchBox" style="width:200px;height:100px;background:orange;">
+  Touch me
+</div>
+
+<script>
+  const touchBox = document.getElementById('touchBox');
+
+  touchBox.addEventListener('touchstart', () => {
+    touchBox.style.backgroundColor = 'green';
+  });
+
+  touchBox.addEventListener('touchend', () => {
+    touchBox.style.backgroundColor = 'orange';
+  });
+</script> -->
+
+<!-- // 42. Using setInterval() and clearInterval() 
+// 42.	program	creates a countdown timer using setInterval() and stops it using clearInterval() once the timer reaches zero. 
+ 
+  -->   
+    <!-- <p id="countdown">5</p>
+
+<script>
+  let counter = 5;
+  const countdownDisplay = document.getElementById('countdown');
+
+  const interval = setInterval(() => {
+    counter--;
+    countdownDisplay.textContent = counter;
+    if (counter <= 0) {
+      clearInterval(interval);
+      countdownDisplay.textContent = "Time's up!";
+    }
+  }, 1000);
+</script> -->
+
+<!-- // 43. Using setTimeout() 
+// 43. Write a program that changes the content of an element after a 3-second delay using setTimeout(). 
+  -->
+
+
+  <!-- <div id="clickBox" style="width:200px;height:100px;background:lightgreen;text-align:center;line-height:100px;">
+  Click or Double Click
+</div>
+
+<script>
+  const clickBox = document.getElementById('clickBox');
+
+  clickBox.addEventListener('click', () => {
+    console.log('Single click detected');
+  });
+
+  clickBox.addEventListener('dblclick', () => {
+    console.log('Double click detected');
+  });
+</script> -->
+
+  
+<!-- // 44. Handling Multiple Event Types 
+// 44. Write a function that listens for both click and dblclick events on an element and logs a message based on the type of event. 
+ 
+   -->
+
+   <!-- <div id="clickBox" style="width:200px;height:100px;background:lightgreen;text-align:center;line-height:100px;">
+  Click or Double Click
+</div>
+
+<script>
+  const clickBox = document.getElementById('clickBox');
+
+  clickBox.addEventListener('click', () => {
+    console.log('Single click detected');
+  });
+
+  clickBox.addEventListener('dblclick', () => {
+    console.log('Double click detected');
+  });
+</script> -->
+
+<!-- // 45. Event Delegation for Dynamic Elements 
+// 45. Create a program that uses event delegation to listen for clicks on dynamically added list items and logs the text of the clicked item. 
+  -->
+
+<!-- 
+  <ul id="listContainer">
+  <li>Item 1</li>
+</ul>
+<button id="addItem">Add Item</button>
+
+<script>
+  const listContainer = document.getElementById('listContainer');
+  const addItem = document.getElementById('addItem');
+  let count = 2;
+
+  addItem.addEventListener('click', () => {
+    const li = document.createElement('li');
+    li.textContent = `Item ${count++}`;
+    listContainer.appendChild(li);
+  });
+
+  listContainer.addEventListener('click', (event) => {
+    if (event.target.tagName === 'LI') {
+      console.log('Clicked item:', event.target.textContent);
+    }
+  });
+</script> -->
+
+<!--   
+// 46. Modifying data-* Attributes 
+// 46. Write a program that adds a data-id attribute to an element dynamically and then logs the value of that attribute when clicked. 
+  -->
+<!-- 
+<div id="dataElement">Click me!</div>
+<script>
+  const dataElement = document.getElementById("dataElement");
+  dataElement.setAttribute("data-id", "12345");
+  dataElement.addEventListener("click", () => {
+    console.log("data-id:", dataElement.getAttribute("data-id"));
+  });
+</script> -->
+  
+<!-- // 47. DOM Manipulation with Dynamic User Input 
+// 47. Create a program that allows the user to input an item name, and dynamically adds it to a list. 
+  -->
+
+  <!-- <input type="text" id="itemInput" placeholder="Enter item name" />
+<button onclick="addItem()">Add Item</button>
+<ul id="itemList"></ul>
+<script>
+  function addItem() {
+    const input = document.getElementById("itemInput");
+    const list = document.getElementById("itemList");
+    if (input.value.trim()) {
+      const li = document.createElement("li");
+      li.textContent = input.value;
+      list.appendChild(li);
+      input.value = "";
+    }
+  }
+</script> -->
+
+  
+<!-- // 48. Creating and Removing Dynamic Elements 
+// 48.	function	creates a new element, appends it to a parent, and removes it after a delay of 5 seconds. 
+  -->
+<!-- <button onclick="createAndRemove()">Create Element</button>
+<div id="parent"></div>
+<script>
+  function createAndRemove() {
+    const parent = document.getElementById("parent");
+    const newDiv = document.createElement("div");
+    newDiv.textContent = "I will disappear in 5 seconds";
+    parent.appendChild(newDiv);
+    setTimeout(() => {
+      parent.removeChild(newDiv);
+    }, 5000);
+  }
+</script> -->
+ 
+<!-- // 49. Using requestAnimationFrame() 
+// 49. Write a program that animates a box moving across the screen using requestAnimationFrame(). 
+  -->
+
+  <!-- <div id="box" style="width:50px;height:50px;background:red;position:absolute;"></div>
+<script>
+  let pos = 0;
+  function animateBox() {
+    pos++;
+    document.getElementById("box").style.left = pos + "px";
+    if (pos < window.innerWidth - 50) requestAnimationFrame(animateBox);
+  }
+  animateBox();
+</script>
+   -->
+<!-- // 50. Creating a Dynamic Form 
+// 50. Write a function that dynamically creates a form with multiple input fields, submits the form, and logs the input values. 
+ 
+   -->
+
+   <!-- <button onclick="createForm()">Create Form</button>
+<div id="formContainer"></div>
+<script>
+  function createForm() {
+    const container = document.getElementById("formContainer");
+    const form = document.createElement("form");
+
+    const input1 = document.createElement("input");
+    input1.name = "name";
+    input1.placeholder = "Name";
+    form.appendChild(input1);
+
+    const input2 = document.createElement("input");
+    input2.name = "email";
+    input2.placeholder = "Email";
+    form.appendChild(input2);
+
+    const submit = document.createElement("button");
+    submit.textContent = "Submit";
+    form.appendChild(submit);
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      console.log("Name:", input1.value);
+      console.log("Email:", input2.value);
+    };
+
+    container.innerHTML = "";
+    container.appendChild(form);
+  }
+</script> -->
+
+<!-- // 51. Cloning Multiple Nodes 
+// 51. Write a program that clones a set of elements and appends the clones at the end of the body. 
+  -->
+
+
+  <!-- <div class="container">
+    <div class="box">Box 1</div>
+    <div class="box">Box 2</div>
+    <div class="box">Box 3</div>
+  </div>
+
+  <button onclick="cloneElements()">Clone Boxes</button>
+
+  <script>
+    function cloneElements() {
+      const boxes = document.querySelectorAll(".box");
+
+      boxes.forEach(box => {
+        const clone = box.cloneNode(true); // Deep clone
+        document.body.appendChild(clone);
+      });
+    }
+  </script> -->
+  
+<!-- // 52. Detecting Changes to DOM (MutationObserver) 
+// 52. Write a program that uses MutationObserver to watch for changes in the 
+// DOM and logs them to the console. 
+  -->
+
+  <!-- <div id="observeMe"></div>
+<button onclick="addParagraph()">Add Element</button>
+
+<script>
+  const targetNode = document.getElementById("observeMe");
+  const observer = new MutationObserver((mutationsList) => {
+    mutationsList.forEach(mutation => {
+      console.log("DOM Change Detected:", mutation);
+    });
+  });
+
+  observer.observe(targetNode, { childList: true, subtree: true });
+
+  function addParagraph() {
+    const p = document.createElement("p");
+    p.textContent = "New paragraph added!";
+    targetNode.appendChild(p);
+  }
+</script> -->
+
+<!--   
+// 53. Preventing Propagation of an Event 
+// 53. Create a program that prevents the propagation of a click event from a child element to its parent. 
+  -->
+<!-- <div onclick="alert('Parent clicked!')" style="padding:20px; background:#eee;">
+  <button onclick="event.stopPropagation(); alert('Button clicked!')">Click Me</button>
+</div> -->
+
+  
+<!-- // 54. Handling Form Submission Using DOM 
+ 
+// 54. form handler that prevents form submission if any required fields are empty. 
+  -->
+
+  <!-- <form id="myForm">
+  <input type="text" required placeholder="Required Field">
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+  document.getElementById("myForm").addEventListener("submit", function(e) {
+    if (!this.checkValidity()) {
+      alert("Please fill in the required field.");
+      e.preventDefault();
+    }
+  });
+</script> -->
+
+<!--  
+// 55. Using focus() and blur() Methods 
+// 55. Write a program that focuses an input field automatically when the page loads, and logs a message when the input loses focus. 
+  -->
+  
+  <!-- <input type="text" id="autoFocusInput" placeholder="Focus me on load">
+
+<script>
+  window.onload = () => {
+    const input = document.getElementById("autoFocusInput");
+    input.focus();
+    input.addEventListener("blur", () => {
+      console.log("Input lost focus!");
+    });
+  };
+</script> -->
+
+<!-- // 56. Dynamically Changing Styles Based on User Interaction 
+// 56. Create a program where clicking a button changes the background color of a container based on user input. 
+  -->
+
+
+  <!-- <input type="color" id="colorPicker">
+<button onclick="changeBgColor()">Change Background</button>
+<div id="box" style="width:200px;height:100px;margin-top:10px;background:#ccc;"></div>
+
+<script>
+  function changeBgColor() {
+    const color = document.getElementById("colorPicker").value;
+    document.getElementById("box").style.backgroundColor = color;
+  }
+</script> -->
+
+<!--   
+// 57. Using Element.scrollIntoView() 
+// 57. Write a function that scrolls an element into view when it is clicked. 
+  -->
+<!-- 
+  <button onclick="document.getElementById('target').scrollIntoView({ behavior: 'smooth' })">Scroll to Target</button>
+<div style="height: 1000px;"></div>
+<div id="target" style="background: yellow; padding: 20px;">Target Element</div> -->
+
+  
+<!-- // 58. Advanced Event Handling with Event Delegation 
+// 58. Write a program that uses event delegation to handle click events on dynamically created list items inside a container. 
+  -->
+<!-- <ul id="listContainer">
+</ul>
+<button onclick="addListItem()">Add Item</button>
+
+<script>
+  document.getElementById("listContainer").addEventListener("click", function(e) {
+    if (e.target.tagName === "LI") {
+      alert("You clicked: " + e.target.textContent);
+    }
+  });
+
+  let count = 1;
+  function addListItem() {
+    const li = document.createElement("li");
+    li.textContent = "Item " + count++;
+    document.getElementById("listContainer").appendChild(li);
+  }
+</script> -->
+
+<!--   
+// 59. Handling Multiple Events on a Single Element 
+// 59. Write a function that handles multiple events like click, mouseover, and mouseout on a single element and applies different actions to each. 
+  -->
+
+<!-- <div id="multiEventBox" style="width:200px;height:100px;background:#eee;text-align:center;line-height:100px;">
+  Hover or Click Me
+</div>
+
+<script>
+  const box = document.getElementById("multiEventBox");
+  box.addEventListener("click", () => box.textContent = "Clicked!");
+  box.addEventListener("mouseover", () => box.style.backgroundColor = "lightgreen");
+  box.addEventListener("mouseout", () => {
+    box.style.backgroundColor = "#eee";
+    box.textContent = "Hover or Click Me";
+  });
+</script> -->
+
+  
+<!-- // 60. Creating a Complex Interactive Page with DOM Manipulation 
+// 60. Create a complex interactive page (e.g., a to-do list) that allows the user to add, remove, and edit items dynamically.  -->
+
+<!-- <input type="text" id="todoInput" placeholder="Enter task">
+<button onclick="addTodo()">Add</button>
+<ul id="todoList"></ul>
+
+<script>
+  function addTodo() {
+    const input = document.getElementById("todoInput");
+    const value = input.value.trim();
+    if (!value) return;
+    
+    const li = document.createElement("li");
+    li.textContent = value;
+    
+    const removeBtn = document.createElement("button");
+    removeBtn.textContent = "Remove";
+    removeBtn.onclick = () => li.remove();
+    
+    li.appendChild(removeBtn);
+    document.getElementById("todoList").appendChild(li);
+    input.value = "";
+  }
+</script> -->
+
+<!-- 
+// 61. DOM Traversing: Accessing Multiple Levels of Parents 
+// 61. Write a program that selects a child element and traverses up the DOM tree to access multiple levels of parents, logging their className properties. 
+  -->
+
+  <!--
+  <div class="grandparent">
+  <div class="parent">
+    <div class="child" id="myChild">Click Me</div>
+  </div>
+</div>
+
+<script>
+  const child = document.getElementById("myChild");
+  let current = child;
+  while (current.parentElement) {
+    current = current.parentElement;
+    console.log(current.className);
+  }
+</script>
+-->
+  
+<!-- // 62. Manipulating Multiple Elements Simultaneously 
+// 62. Write a function that changes the textContent of all <h2> elements inside a container with the class .section. 
+  -->
+  <!--
+  <div class="section">
+  <h2>Old Title 1</h2>
+  <h2>Old Title 2</h2>
+</div>
+
+<script>
+  function changeText() {
+    document.querySelectorAll('.section h2').forEach(h2 => {
+      h2.textContent = 'Updated Title';
+    });
+  }
+  changeText();
+</script>
+
+  -->
+  
+<!-- // 63. Using hasChildNodes() 
+// 63. Write a program that checks if a div has any child elements using the hasChildNodes() method and alerts the result. 
+  -->
+
+  <!--
+  <div id="myDiv">
+  <p>I'm a child</p>
+</div>
+
+<script>
+  const div = document.getElementById("myDiv");
+  alert(div.hasChildNodes() ? "Div has children" : "Div has no children");
+</script>
+
+  -->
+<!--   
+// 64. Advanced Class Manipulation with classList.toggle() 
+// 64. Write a program that uses classList.toggle() to add or remove a class 
+// .active based on whether a button is pressed an even or odd number of times. 
+  -->
+
+  <!-- <button id="toggleBtn">Toggle Class</button>
+<div id="target">Target Element</div>
+
+<script>
+  let count = 0;
+  document.getElementById("toggleBtn").addEventListener("click", () => {
+    count++;
+    document.getElementById("target").classList.toggle("active", count % 2 !== 0);
+  });
+</script> -->
+
+<!--   
+// 65. Remove All Attributes from an Element 
+// 65. Write a program that removes all attributes from an element with the class .remove-attributes when a button is clicked. 
+  -->
+
+  <!-- <div class="remove-attributes" id="removable" style="color:red;" title="test">Some Text</div>
+<button onclick="removeAttrs()">Remove Attributes</button>
+
+<script>
+  function removeAttrs() {
+    const el = document.querySelector(".remove-attributes");
+    while (el.attributes.length > 0) {
+      el.removeAttribute(el.attributes[0].name);
+    }
+  }
+</script> -->
+
+  
+<!-- // 66. Clone an Element with Deep Copy 
+// 66. Create a program that clones an element along with all its child elements and appends the clone to the body. 
+  -->
+<!-- <div id="original">
+  <p>This is a paragraph inside the div.</p>
+</div>
+<button onclick="cloneElement()">Clone</button>
+
+<script>
+  function cloneElement() {
+    const original = document.getElementById("original");
+    const clone = original.cloneNode(true); // deep clone
+    document.body.appendChild(clone);
+  }
+</script> -->
+
+  
+<!-- // 67. Using setAttribute() with Custom Attributes 
+// 67. Write a program that adds a custom attribute data-status="active" to all elements with the class .status and logs the attribute value. 
+  -->
+
+  <!-- <div class="status">Status 1</div>
+<div class="status">Status 2</div>
+
+<script>
+  const elements = document.querySelectorAll(".status");
+  elements.forEach(el => {
+    el.setAttribute("data-status", "active");
+    console.log(el.getAttribute("data-status"));
+  });
+</script> -->
+
+  
+<!-- // 68. Modifying Multiple CSS Properties 
+// 68. Write a program that dynamically changes the color, border, and font-size of an element by applying the CSS properties in an object. 
+  -->
+  <!-- <div id="styleMe">Style Me Dynamically</div>
+
+<script>
+  const styles = {
+    color: "white",
+    backgroundColor: "green",
+    border: "2px solid black",
+    fontSize: "20px"
+  };
+
+  const el = document.getElementById("styleMe");
+  Object.assign(el.style, styles);
+</script> -->
+
+<!-- // 69. Implementing Dynamic Content Search 
+// 69. Write a function that listens for keypresses in an input field and dynamically filters a list of items, showing only those that match the input text. 
+ 
+   -->
+
+<!-- 
+   <input type="text" id="search" placeholder="Search items...">
+<ul id="itemList">
+  <li>Apple</li>
+  <li>Banana</li>
+  <li>Orange</li>
+  <li>Grapes</li>
+</ul>
+
+<script>
+  const input = document.getElementById("search");
+  const items = document.querySelectorAll("#itemList li");
+
+  input.addEventListener("keyup", () => {
+    const query = input.value.toLowerCase();
+    items.forEach(item => {
+      item.style.display = item.textContent.toLowerCase().includes(query) ? "list-item" : "none";
+    });
+  });
+</script> -->
+
+<!-- // 70. Event Delegation with addEventListener() 
+// 70. Create a program that listens for click events on any list item inside a ul, and logs the text content of the clicked item. 
+  -->
+<!-- 
+  <ul id="myList">
+  <li>Item 1</li>
+  <li>Item 2</li>
+  <li>Item 3</li>
+</ul>
+
+<script>
+  document.getElementById("myList").addEventListener("click", function(e) {
+    if (e.target.tagName === "LI") {
+      console.log("Clicked item:", e.target.textContent);
+    }
+  });
+</script> -->
+
+  
+<!-- // 71. Dynamically Create a Table and Append Rows 
+// 71. Write a function that dynamically generates a table and adds five rows, each containing two columns. 
+ 
+   -->
+
+   <!-- <button onclick="createTable()">Create Table</button>
+<div id="tableContainer"></div>
+
+<script>
+function createTable() {
+  const table = document.createElement("table");
+  table.border = 1;
+  for (let i = 1; i <= 5; i++) {
+    const row = table.insertRow();
+    row.insertCell().textContent = `Row ${i} - Col 1`;
+    row.insertCell().textContent = `Row ${i} - Col 2`;
+  }
+  document.getElementById("tableContainer").appendChild(table);
+}
+</script> -->
+
+<!-- // 72. Working with DOMContentLoaded Event 
+// 72. Write a program that listens for the DOMContentLoaded event and logs a message once the DOM is fully loaded. 
+  -->
+<!-- 
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  console.log("DOM fully loaded and parsed!");
+});
+</script> -->
+
+<!--  
+// 73. Modify Styles of a Parent Element Dynamically 
+// 73. Write a program that changes the border of a parent element when a child element is clicked. 
+  -->
+
+  <!-- <div id="parent" style="padding: 10px;">
+  <div id="child" onclick="changeParentBorder()">Click Me</div>
+</div>
+
+<script>
+function changeParentBorder() {
+  document.getElementById("parent").style.border = "2px solid blue";
+}
+</script> -->
+
+  
+<!-- // 74. Add an Event Listener to Multiple Elements 
+// 74. Write a program that adds a click event listener to all buttons inside a div and changes their background color when clicked. 
+  --> 
+
+  <!-- <div id="btnGroup">
+  <button>Btn 1</button>
+  <button>Btn 2</button>
+  <button>Btn 3</button>
+</div>
+
+<script>
+document.querySelectorAll('#btnGroup button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.style.backgroundColor = 'lightgreen';
+  });
+});
+</script> -->
+
+<!--   
+// 75. Handling Form Validation and Submitting 
+// 75. Write a program that checks if all required fields in a form are filled before submitting, and alerts the user if any are missing. 
+  -->
+<!-- 
+  <form onsubmit="return validateForm()">
+  <input required placeholder="Name"><br>
+  <input required placeholder="Email"><br>
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+function validateForm() {
+  const inputs = document.querySelectorAll('input[required]');
+  for (let input of inputs) {
+    if (!input.value.trim()) {
+      alert("Please fill all fields");
+      return false;
+    }
+  }
+  alert("Form submitted!");
+  return true;
+}
+</script> -->
+
+  
+<!-- // 76. Using document.createTextNode() 
+// 76. Create a program that uses document.createTextNode() to create a new text node and appends it to a specific element in the DOM. 
+  -->
+<!-- 
+  <div id="target"></div>
+
+<script>
+const text = document.createTextNode("This is a text node.");
+document.getElementById("target").appendChild(text);
+</script> -->
+
+<!--   
+// 77. Dynamically Remove Class from Child Elements 
+// 77. Write a program that removes a .highlight class from all child elements of a container when a button is clicked. 
+  -->
+  <!-- <div id="container">
+  <div class="highlight">One</div>
+  <div class="highlight">Two</div>
+  <div class="highlight">Three</div>
+</div>
+<button onclick="removeHighlight()">Remove Highlights</button>
+
+<script>
+function removeHighlight() {
+  document.querySelectorAll('#container .highlight').forEach(el => el.classList.remove('highlight'));
+}
+</script> -->
+
+<!-- // 78. Using document.querySelectorAll() to Modify Multiple Elements 
+// 78. Write a program that selects all elements with the class .item and changes their font size to 20px using querySelectorAll(). 
+  -->
+ <!-- <div class="item">Item 1</div>
+<div class="item">Item 2</div>
+<div class="item">Item 3</div>
+
+<script>
+document.querySelectorAll('.item').forEach(el => el.style.fontSize = '20px');
+</script> -->
+
+<!-- // 79. Change textContent of Multiple Elements Dynamically 
+// 79. Write a program that allows the user to change the text of all <p> elements by inputting new text in a text box. 
+  -->
+
+  <!-- <input id="newText" placeholder="New text">
+<button onclick="changeText()">Change All</button>
+<p>Para 1</p>
+<p>Para 2</p>
+
+<script>
+function changeText() {
+  const value = document.getElementById("newText").value;
+  document.querySelectorAll('p').forEach(p => p.textContent = value);
+}
+</script> -->
+
+<!--   
+// 80. Creating a Modal Using DOM Manipulation 
+// 80. Write a function that creates a modal dialog dynamically, appends it to the body, and provides functionality to close it when the user clicks the close button. 
+ 
+   -->
+<!-- 
+   <button onclick="openModal()">Open Modal</button>
+
+<script>
+function openModal() {
+  const modal = document.createElement('div');
+  modal.innerHTML = `<div style="position:fixed;top:30%;left:30%;padding:20px;background:#fff;border:1px solid #000;">
+                      <p>This is a modal</p>
+                      <button onclick="this.parentElement.parentElement.remove()">Close</button>
+                    </div>`;
+  document.body.appendChild(modal);
+}
+</script> -->
+
+<!-- // 81. Add New Paragraph Based on User Input 
+// 81. Write a program that allows the user to input a string and dynamically adds a new paragraph element with the input text into the DOM. 
+  -->
+<!-- <input id="textInput" placeholder="Enter text">
+<button onclick="addPara()">Add Paragraph</button>
+<div id="output"></div>
+
+<script>
+function addPara() {
+  const input = document.getElementById("textInput").value;
+  const p = document.createElement("p");
+  p.textContent = input;
+  document.getElementById("output").appendChild(p);
+}
+</script> -->
+
+<!--   
+// 82. Toggle Visibility of Multiple Elements 
+// 82. Create a program that toggles the visibility of all <div> elements with the class .toggle-visibility when a button is clicked.  -->
+  <!-- <button onclick="toggleVisibility()">Toggle</button>
+<div class="toggle-visibility">Div 1</div>
+<div class="toggle-visibility">Div 2</div>
+
+<script>
+function toggleVisibility() {
+  document.querySelectorAll(".toggle-visibility").forEach(div => {
+    div.style.display = (div.style.display === "none") ? "block" : "none";
+  });
+}
+</script> -->
+
+ 
+<!--   
+// 83. Using addEventListener() to Change Text on Hover 
+// 83. Write a function that changes the text of a div when the user hovers over it and resets the text when the hover ends. 
+  -->
+<!-- <div id="hoverBox" style="padding:20px; border:1px solid;">Hover me!</div>
+
+<script>
+const box = document.getElementById("hoverBox");
+box.addEventListener("mouseenter", () => box.textContent = "You're hovering!");
+box.addEventListener("mouseleave", () => box.textContent = "Hover me!");
+</script> -->
+
+  
+<!-- // 84. Track Mouse Position and Display Coordinates 
+// 84. Write a program that tracks the mouse's x and y coordinates and displays them in real-time inside a div element. 
+  -->
+<!-- <div id="coords" style="height:50px;"></div>
+
+<script>
+document.addEventListener("mousemove", e => {
+  document.getElementById("coords").textContent = `X: ${e.clientX}, Y: ${e.clientY}`;
+});
+</script> -->
+
+<!--   
+// 85. Create a Dynamic Navigation Menu 
+// 85. Write a program that creates a dynamic navigation menu with links and appends it to the body. Add functionality to change the active link when clicked. 
+  -->
+  
+<!-- 
+  <div id="nav"></div>
+
+<script>
+const links = ['Home', 'About', 'Contact'];
+const nav = document.getElementById("nav");
+
+links.forEach(link => {
+  const a = document.createElement("a");
+  a.href = "#";
+  a.textContent = link;
+  a.style.marginRight = "10px";
+  a.onclick = () => {
+    document.querySelectorAll('#nav a').forEach(el => el.style.fontWeight = "normal");
+    a.style.fontWeight = "bold";
+  };
+  nav.appendChild(a);
+});
+</script> -->
+
+<!-- // 86. Modify style Using a Condition 
+// 86. Write a program that checks the data-type attribute of an element, and based on its value, changes the background color dynamically. 
+  -->
+
+  <!-- <div data-type="warning" id="dataBox">Check My Type</div>
+
+<script>
+const box = document.getElementById("dataBox");
+const type = box.getAttribute("data-type");
+if (type === "warning") box.style.backgroundColor = "yellow";
+else if (type === "error") box.style.backgroundColor = "red";
+</script> -->
+
+  
+<!-- // 87. Add a New Item to a List Dynamically 
+// 87. Write a function that adds a new item to an existing list and appends it to the ul element. 
+  -->
+<!-- 
+  <input id="itemInput" placeholder="Add item">
+<button onclick="addItem()">Add</button>
+<ul id="itemList"></ul>
+
+<script>
+function addItem() {
+  const val = document.getElementById("itemInput").value;
+  const li = document.createElement("li");
+  li.textContent = val;
+  document.getElementById("itemList").appendChild(li);
+}
+</script> -->
+
+<!--   
+// 88. Attach mouseenter and mouseleave Event Handlers 
+// 88. Write a program that changes the background color of a div when the mouse enters it (mouseenter event) and resets the color when the mouse leaves it (mouseleave event). 
+  -->
+<!-- <div id="colorBox" style="width:100px;height:100px;border:1px solid;"></div>
+
+<script>
+const box = document.getElementById("colorBox");
+box.addEventListener("mouseenter", () => box.style.background = "orange");
+box.addEventListener("mouseleave", () => box.style.background = "transparent");
+</script> -->
+
+<!--   
+// 89. Apply requestAnimationFrame() for Smooth Animation 
+// 89. Write a program that animates a div to move horizontally across the screen using requestAnimationFrame().  -->
+ <!-- <div id="moveBox" style="width:50px;height:50px;background:red;position:absolute;left:0;"></div>
+
+<script>
+let pos = 0;
+function animate() {
+  pos++;
+  document.getElementById("moveBox").style.left = pos + "px";
+  if (pos < window.innerWidth - 50) requestAnimationFrame(animate);
+}
+animate();
+</script> -->
+
+<!--   
+// 90. Create a Dynamic Countdown Timer 
+// 90. Write a program that creates a countdown timer, dynamically displaying the countdown value in an element, and stops when it reaches zero. 
+  -->
+  <!-- <div id="countdown">10</div>
+
+<script>
+  let count = 10;
+  const display = document.getElementById("countdown");
+
+  const interval = setInterval(() => {
+    display.textContent = count;
+    count--;
+    if (count < 0) clearInterval(interval);
+  }, 1000);
+</script> -->
+
+<!-- // 91. Use MutationObserver to Detect DOM Changes 
+// 91. Write a program that uses MutationObserver to detect when a new child element is added to a parent and logs the change to the console. 
+  -->
+  <!-- <div id="parent">Parent</div>
+<button onclick="addChild()">Add Child</button>
+
+<script>
+  const parent = document.getElementById("parent");
+  const observer = new MutationObserver(mutations => {
+    mutations.forEach(mutation => {
+      if (mutation.addedNodes.length > 0) {
+        console.log("New child added:", mutation.addedNodes[0]);
+      }
+    });
+  });
+
+  observer.observe(parent, { childList: true });
+
+  function addChild() {
+    const child = document.createElement("div");
+    child.textContent = "New Child";
+    parent.appendChild(child);
+  }
+</script> -->
+
+<!-- // 92. Create a Table with Sortable Columns 
+// 92. Write a program that dynamically generates a table with sortable columns, allowing the user to click on column headers to sort the data. 
+  -->
+
+<!-- <table border="1" id="sortableTable">
+  <thead>
+    <tr>
+      <th onclick="sortTable(0)">Name</th>
+      <th onclick="sortTable(1)">Age</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Alice</td><td>30</td></tr>
+    <tr><td>Bob</td><td>25</td></tr>
+    <tr><td>Charlie</td><td>35</td></tr>
+  </tbody>
+</table>
+
+<script>
+  function sortTable(colIndex) {
+    const table = document.getElementById("sortableTable");
+    const rows = Array.from(table.rows).slice(1);
+    const sorted = rows.sort((a, b) => {
+      const aText = a.cells[colIndex].textContent;
+      const bText = b.cells[colIndex].textContent;
+      return isNaN(aText) ? aText.localeCompare(bText) : aText - bText;
+    });
+    sorted.forEach(row => table.appendChild(row));
+  }
+</script> -->
+
+<!--   
+// 93. Toggle Between Two Themes Dynamically 
+// 93. Write a function that allows the user to toggle between a light and dark theme for the page by changing CSS classes dynamically. 
+  -->
+<!-- <button onclick="toggleTheme()">Toggle Theme</button>
+
+<style>
+  body.light { background: #fff; color: #000; }
+  body.dark { background: #121212; color: #fff; }
+</style>
+
+<script>
+  document.body.className = "light";
+  function toggleTheme() {
+    document.body.classList.toggle("light");
+    document.body.classList.toggle("dark");
+  }
+</script> -->
+
+  
+<!-- // 94. Create a Simple To-Do List Application 
+// 94. Write a program that allows the user to add, remove, and mark items as completed in a to-do list, storing the list dynamically in the DOM. 
+  -->
+<!-- <input id="todoInput" type="text" placeholder="Add task">
+<button onclick="addTodo()">Add</button>
+<ul id="todoList"></ul>
+
+<script>
+  function addTodo() {
+    const input = document.getElementById("todoInput");
+    if (!input.value) return;
+
+    const li = document.createElement("li");
+    li.textContent = input.value;
+    li.onclick = () => li.classList.toggle("completed");
+    
+    const btn = document.createElement("button");
+    btn.textContent = "❌";
+    btn.onclick = () => li.remove();
+
+    li.appendChild(btn);
+    document.getElementById("todoList").appendChild(li);
+    input.value = "";
+  }
+</script>
+
+<style>
+  .completed { text-decoration: line-through; }
+  button { margin-left: 5px; }
+</style> -->
+
+
+<!--   
+// 95. Dynamically Change z-index of Elements 
+// 95. Write a program that dynamically changes the z-index of an element when the user clicks a button, bringing the element to the front. 
+  -->
+  <!-- <div id="box" style="width:100px;height:100px;background:red;position:relative;z-index:1;">Box</div>
+<button onclick="bringToFront()">Bring to Front</button>
+
+<script>
+  function bringToFront() {
+    document.getElementById("box").style.zIndex = 999;
+  }
+</script> -->
+
+<!-- // 96. Track Window Resize and Adjust Layout Dynamically 
+// 96. Write a function that tracks window resize events and adjusts the layout of an element based on the new window size. 
+  -->
+  <!-- <div id="responsiveBox" style="background:lightblue; padding: 20px;">Resize the window!</div>
+
+<script>
+  function adjustLayout() {
+    const width = window.innerWidth;
+    const box = document.getElementById("responsiveBox");
+    box.style.fontSize = width < 500 ? "14px" : "24px";
+  }
+
+  window.addEventListener("resize", adjustLayout);
+  adjustLayout(); 
+</script> -->
+
+<!-- // 97. Handle Keyboard Events for Navigation 
+// 97. Write a program that listens for ArrowLeft and ArrowRight keypresses and navigates between sections of a page. 
+  -->
+
+  <!-- <div class="section" style="display:block">Section 1</div>
+<div class="section" style="display:none">Section 2</div>
+<div class="section" style="display:none">Section 3</div>
+
+<script>
+  let index = 0;
+  const sections = document.querySelectorAll(".section");
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") index = (index + 1) % sections.length;
+    if (e.key === "ArrowLeft") index = (index - 1 + sections.length) % sections.length;
+    sections.forEach((s, i) => s.style.display = i === index ? "block" : "none");
+  });
+</script> -->
+
+<!--   
+
+// 98. Detect and Handle Clicks Outside an Element 
+// 98. Create a program that detects when a user clicks outside a specific element and hides that element. 
+  -->
+<!-- 
+  <div id="popup" style="border:1px solid black; padding:20px;">Click outside me to hide</div>
+
+<script>
+  document.addEventListener("click", (e) => {
+    const popup = document.getElementById("popup");
+    if (!popup.contains(e.target)) popup.style.display = "none";
+  });
+</script> -->
+
+<!--   
+// 99. Implement Infinite Scroll 
+// 99. Write a program that dynamically loads more content when the user scrolls to the bottom of a page. 
+  -->
+   
+<!-- <div id="content"></div>
+
+<script>
+  let count = 0;
+  function loadMore() {
+    for (let i = 0; i < 10; i++) {
+      const p = document.createElement("p");
+      p.textContent = "Item " + (++count);
+      document.getElementById("content").appendChild(p);
+    }
+  }
+
+  window.addEventListener("scroll", () => {
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight) {
+      loadMore();
+    }
+  });
+
+  loadMore(); 
+</script> -->
+
+
+
+  
+<!-- // 100. Create a Dynamic Gallery with Filters 
+// 100. 	Write a program that displays a gallery of images and allows the user to filter the gallery by categories dynamically. 
+  -->
+ 
+
+
+<!-- <button onclick="filterGallery('all')">All</button>
+<button onclick="filterGallery('nature')">Nature</button>
+<button onclick="filterGallery('tech')">Tech</button>
+
+<div class="gallery">
+  <img src="data:image/jpeg;base64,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" data-category="nature">
+  <img src="data:image/jpeg;base64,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" data-category="tech">
+  <img src="data:image/jpeg;base64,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" data-category="nature">
+</div>
+
+<script>
+  function filterGallery(category) {
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.style.display = (category === 'all' || img.dataset.category === category) ? 'inline' : 'none';
+    });
+  }
+</script> -->
+
+
+
+
+    
+</body>
+</html>

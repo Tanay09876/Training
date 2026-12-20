@@ -1,0 +1,387 @@
+ 1–10: Pattern-Based and Switch Mastery 
+
+
+1.]Write a switch-based routing system that supports nested paths like /users/:id/profile and /products/:id/reviews. 
+
+
+function routeHandler(path) {
+  const [main, id, sub] = path.split('/').filter(Boolean);
+  switch (main) {
+    case 'users':
+      if (sub === 'profile') return `User Profile for ID ${id}`;
+      break;
+    case 'products':
+      if (sub === 'reviews') return `Product Reviews for ID ${id}`;
+      break;
+    default:
+      return '404 Not Found';
+  }
+}
+
+ 
+2.]Implement a switch-case to identify a leap year, century year, or regular year using nested logic. 
+
+function checkYearType(year) {
+  switch (true) {
+    case year % 400 === 0:
+      return 'Leap Century Year';
+    case year % 100 === 0:
+      return 'Century Year';
+    case year % 4 === 0:
+      return 'Leap Year';
+    default:
+      return 'Regular Year';
+  }
+}
+ 
+3.]Convert a currency code (like INR, USD, EUR) into its full name using switch. 
+
+function getCurrencyName(code) {
+  switch (code) {
+    case 'INR': return 'Indian Rupee';
+    case 'USD': return 'US Dollar';
+    case 'EUR': return 'Euro';
+    default: return 'Unknown Currency';
+  }
+}
+ 
+4.]Using switch and ternary, create a weekday/weekend checker for 1–7 input.
+
+function checkDay(day) {
+  switch (day) {
+    case 1:
+    case 7:
+      return day === 1 ? 'Weekend' : 'Weekend';
+    default:
+      return 'Weekday';
+  }
+} 
+ 
+5.]Handle switch where case values are functions, and execute the matched one. 
+
+const cases = {
+  add: () => 2 + 2,
+  greet: () => 'Hello!',
+};
+function executeCase(caseName) {
+  switch (caseName) {
+    case 'add': return cases.add();
+    case 'greet': return cases.greet();
+    default: return 'Invalid';
+  }
+}
+ 
+6.]Use a switch with range emulation (0–10, 11–20, etc.) to categorize exam scores.
+
+function getScoreCategory(score) {
+  switch (true) {
+    case score <= 10: return 'Low';
+    case score <= 20: return 'Average';
+    case score <= 30: return 'High';
+    default: return 'Unknown';
+  }
+} 
+ 
+7.]Implement a nested switch for language (en, hi) and greeting type (formal, casual).
+
+function greet(lang, type) {
+  switch (lang) {
+    case 'en':
+      switch (type) {
+        case 'formal': return 'Good Morning';
+        case 'casual': return 'Hey!';
+      }
+      break;
+    case 'hi':
+      switch (type) {
+        case 'formal': return 'Namaste';
+        case 'casual': return 'Hi bhai!';
+      }
+      break;
+    default:
+      return 'Unknown';
+  }
+}
+ 
+ 
+8.]What will be the output if you omit break but use return inside a switch block in a function? 
+ 
+function testReturn(x) {
+  switch (x) {
+    case 1: return 'One';
+    case 2: return 'Two';
+    default: return 'Other';
+  }
+
+}
+
+9.]How to refactor a deeply nested switch using object-literal dispatch technique? 
+
+  const greetings = {
+  en: 'Hello',
+  hi: 'Namaste',
+  es: 'Hola'
+};
+function getGreeting(lang) {
+  return greetings[lang] || 'Unknown';
+}
+
+
+10.]Can a switch-case be replaced with Map or Object? Discuss pros/cons. 
+
+
+
+
+
+
+
+
+11–20: Hardcore Higher-Order Function Challenges 
+
+11.]Build a multiMap function that maps over 2 arrays simultaneously like zip. 
+
+function multiMap(arr1, arr2, fn) {
+  return arr1.map((val, idx) => fn(val, arr2[idx]));
+}
+ 
+12.]Create a pipe() function that chains functions from left to right. 
+
+const pipe = (...fns) => x => fns.reduce((v, f) => f(v), x);
+ 
+13.]Write a compose() function chaining functions from right to left. 
+
+const compose = (...fns) => x => fns.reduceRight((v, f) => f(v), x);
+ 
+14.]Implement a once(fn) HOF that only runs the function once. 
+
+
+function once(fn) {
+  let called = false, result;
+  return function (...args) {
+    if (!called) {
+      called = true;
+      result = fn(...args);
+    }
+    return result;
+  };
+}
+ 
+15.]Write a custom debounce(fn, delay) without using lodash. 
+
+function debounce(fn, delay) {
+  let timer;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), delay);
+  };
+}
+
+ 
+16.]Write a throttle(fn, delay) for scroll events. 
+ 
+
+function throttle(fn, delay) {
+  let last = 0;
+  return function (...args) {
+    const now = Date.now();
+    if (now - last >= delay) {
+      last = now;
+      fn(...args);
+    }
+  };
+}
+
+
+17.]Make a higher-order memoize(fn) that caches heavy calculations. 
+
+function memoize(fn) {
+  const cache = {};
+  return function (...args) {
+    const key = JSON.stringify(args);
+    if (!(key in cache)) cache[key] = fn(...args);
+    return cache[key];
+  };
+}
+ 
+18.]Implement a function that retries a failed API call n times. 
+
+function retry(fn, n) {
+  return async function (...args) {
+    while (n--) {
+      try {
+        return await fn(...args);
+      } catch {}
+    }
+    throw new Error('Failed after retries');
+  };
+}
+ 
+19.]Write a polyfill for Array.prototype.map(). 
+
+Array.prototype.myMap = function (fn) {
+  const res = [];
+  for (let i = 0; i < this.length; i++) res.push(fn(this[i], i, this));
+  return res;
+};
+
+ 
+20.]Convert an array of async functions into a sequential promise chain using reduce. 
+ 
+
+function runSequential(funcs) {
+  return funcs.reduce((p, fn) => p.then(fn), Promise.resolve());
+}
+
+
+
+21–30: Advanced Object Handling and this Mechanics 
+
+21.]Build a chainable calculator object: calc.add(5).multiply(2).value() // 10 
+
+const calc = {
+  total: 0,
+  add(x) { this.total += x; return this; },
+  multiply(x) { this.total *= x; return this; },
+  value() { return this.total; }
+};
+ 
+22.]Deep clone a nested object (without JSON.parse). 
+ 
+function deepClone(obj) {
+  if (obj === null || typeof obj !== 'object') return obj;
+  if (Array.isArray(obj)) return obj.map(deepClone);
+  const clone = {};
+  for (let key in obj) {
+    clone[key] = deepClone(obj[key]);
+  }
+  return clone;
+}
+
+23.]Add a dynamic method to an object that self-destructs (deletes itself after first call). 
+
+const obj = {
+  greet() {
+    console.log('Hello');
+    delete this.greet;
+  }
+};
+ 
+24.]Implement object versioning: every update stores a previous copy. 
+
+function createVersionedObject(obj) {
+  const history = [deepClone(obj)];
+  return {
+    update(newObj) {
+      history.push(deepClone(newObj));
+      Object.assign(obj, newObj);
+    },
+    getHistory() { return history; }
+  };
+}
+ 
+25.]Write a method that converts nested object keys to dot notation. 
+
+function flatten(obj, prefix = '', res = {}) {
+  for (let key in obj) {
+    const val = obj[key];
+    const newKey = prefix ? `${prefix}.${key}` : key;
+    if (typeof val === 'object' && val !== null) {
+      flatten(val, newKey, res);
+    } else {
+      res[newKey] = val;
+    }
+  }
+  return res;
+}
+ 
+26.]Explain what happens when using this inside a setTimeout inside a method. 
+
+
+const timerObj = {
+  val: 42,
+  logLater() {
+    setTimeout(() => {
+      console.log(this.val); 
+    }, 1000);
+  }
+};
+ 
+27.]How do you ensure this binding inside a callback passed to another function? 
+
+function boundCallback(cb, context) {
+  return cb.bind(context);
+}
+ 
+28.]Create a user object whose method logs this.name only when called with correct password. 
+
+const secureUser = {
+  name: 'Tanay',
+  logName(password) {
+    if (password === 'secret') console.log(this.name);
+    else console.log('Access denied');
+  }
+};
+ 
+29.]Write a bindAll(obj) function that binds all object methods to itself. 
+
+function bindAll(obj) {
+  for (let key of Object.keys(obj)) {
+    if (typeof obj[key] === 'function') {
+      obj[key] = obj[key].bind(obj);
+    }
+  }
+}
+ 
+30.]Implement a method to freeze nested objects (deep freeze). 
+ 
+
+function deepFreeze(obj) {
+  Object.freeze(obj);
+  for (let key in obj) {
+    if (typeof obj[key] === 'object' && obj[key] !== null && !Object.isFrozen(obj[key])) {
+      deepFreeze(obj[key]);
+    }
+  }
+  return obj;
+}
+
+
+
+31–40: Conceptual, Debugging, and Real-World Tricky Scenarios 
+
+31.]Why do arrow functions not have their own this? Show how it affects event listeners. 
+ 
+32.]Debug this code: 
+
+ const obj = { 
+ val: 20, 
+ printLater: function () { 
+ setTimeout(function () { 
+ console.log(this.val); 
+  }, 1000); 
+  }, 
+}; 
+obj.printLater(); 
+
+
+
+
+33.]What's the issue with using forEach inside async functions? 
+ 
+34.]Write a function that transforms a flat array into a tree structure based on parentId. 
+ 
+35.]How can you access arguments in arrow functions? Can you polyfill it? 
+ 
+36.]Write code to deeply compare two complex objects with nested arrays/objects. 
+ 
+37.]Can we use Object.create(null)? What do we lose/gain? 
+ 
+38.]Explain why typeof null === 'object' and its implications. 
+ 
+39.]Write a function to generate a UUID without using any library. 
+ 
+40.]Build a generic validator that accepts an object and a set of rules and returns error messages. 
+ 
+ 
+ 
+
